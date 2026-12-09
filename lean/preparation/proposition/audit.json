@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and identity overlaps are permitted. The disproof uses two dimensions equal to two.",
+      "clause": "tensor-overlap",
+      "conclusion": "The same two basis measurements are used for the joint state and the product state.",
+      "definitions": "Section I identifies U as the matrix of inner products of the two orthonormal bases. Fin (n+1) indexes each factor.",
+      "dependencies": "Mathlib Matrix.unitaryGroup and Kronecker product.",
+      "hypotheses": "U is the Kronecker product of the two unitary factors. No Hadamard or distinct-basis condition is imposed.",
+      "nonvacuity": "Unitary identities exist in all positive dimensions.",
+      "quantifiers": "Every pair of positive finite dimensions and every pair of complex unitaries.",
+      "scope_and_credit": "All product-form unitaries in V.6, arXiv:1509.00398v1 p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero outcome masses are valid. Pure and mixed states and correlated joint states are included.",
+      "clause": "density-laws",
+      "conclusion": "The existential local states determine one product state. The diagonal of a tensor product factors, and conjugation by U₁⊗U₂ factors, so both local product laws are exact.",
+      "definitions": "Density is a complex positive-semidefinite trace-one matrix. firstLaw is the real diagonal in X coordinates. secondLaw is the real diagonal of UᴴρU. productLaw multiplies the factor probabilities.",
+      "dependencies": "Mathlib Matrix.PosSemidef, trace, complex real part and conjugate transpose.",
+      "hypotheses": "Both joint and local states may be mixed or pure. The tensor product carrier is the product of the factor index types.",
+      "nonvacuity": "Diagonal probability matrices provide admissible density states, including the positive trace-one counterexample.",
+      "quantifiers": "For every joint density state there exist two local density states.",
+      "scope_and_credit": "All density states and product states in V.6; original measurement laws in Sections I–II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite positive powers at zero and Shannon zero terms have their continuous values. V.6 has no endpoint exclusion. The witness pair (1/2, infinity) satisfies duality from equation (2).",
+      "clause": "renyi-orders",
+      "conclusion": "Both entropy coordinates use the respective fixed order.",
+      "definitions": "entropy uses the power-sum formula, Shannon entropy at one, and minus log of the maximum at infinity.",
+      "dependencies": "Mathlib real powers, Real.log and finite supremum.",
+      "hypotheses": "The probability laws are nonnegative and normalized. The same logarithm base is used for both states.",
+      "nonvacuity": "Orders 1/2, 1 and infinity are explicit constructors/cases; all occur on nonempty outcome types.",
+      "quantifiers": "Every fixed pair α, β of Rényi orders in [1/2, infinity].",
+      "scope_and_credit": "Section II equation (6), p. 4. Section I says duality is mostly assumed. V.8 explicitly excludes the extreme pair; V.6 contains no such qualification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All attainable pairs, including points above the lower entropy boundary, fall within the quoted conjecture.",
+      "clause": "exact-entropy-pair",
+      "conclusion": "Exact equality for each of the two entropy coordinates as encoded by the conjunction in wishpool_target_prop.",
+      "definitions": "Equation (7) defines the point (Hα(pX), Hβ(pY)) of the full entropy diagram.",
+      "dependencies": "Definitions from the frozen target. The independently compiled local Solution.lean proves its negation with only standard Lean axioms.",
+      "hypotheses": "The universal state quantifier has no Pareto-optimality premise.",
+      "nonvacuity": "The proof gives a normalized joint law (121,25,25,25)/196 for identity overlaps; no product law reproduces its half-order and infinity-order entropies.",
+      "quantifiers": "The two equalities must hold simultaneously for the same pair of local states for every joint state and fixed overlap and orders.",
+      "scope_and_credit": "The eight authors explicitly state the all-states claim as Conjecture V.6. Corollary IV.3 addresses the narrower Maassen–Uffink equality-state question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a5f85177aefe197bca19ceb6b778a535dc0b45a390d5dec5c4b211d936f6214",
+  "repository": "lean4human/L4H-20261209-012922-13C8-abdelkhalek-2015-renyi-product-state-entropy-diagram",
+  "reviewer_operation": "site-review-b8mpPuuzO3Qne1H-u3g6GElJM1zZdKyL3L0P1v_-4pA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original PDF p. 20 states V.6 for any state and exact equality of both entropy coordinates. Pages 2–4 specify finite-dimensional basis measurements, all density states, and Rényi orders and pair map. The two measurement formulae and the product factorization give the frozen target. Both languages preserve all quantifiers. The fixed manuscript, preparation Lean input, official Target.lean and accepted publication content agree byte-for-byte on the target. The separate V.7–V.9 claims do not duplicate this one. The independently checked proof uses the identity product overlap and the dual extreme order pair; it settles the explicitly stated all-states claim. The breadth of subsequent literature priority remains unverified.",
+  "source_digest": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413",
+  "target_id": "proposition"
+}

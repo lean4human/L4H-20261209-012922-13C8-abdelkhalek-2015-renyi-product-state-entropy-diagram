@@ -9,5 +9,40 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012922-13C8-abdelkhalek-2015-renyi-product-state-entropy-diagram",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Suppose two orthonormal-basis measurements on a finite bipartite quantum system have overlap matrix $U=U_1\\otimes U_2$. For each fixed pair of Rényi orders $\\alpha,\\beta\\in[1/2,\\infty]$ and every joint density state $\\rho$, does there exist a product of local density states $\\sigma_1\\otimes\\sigma_2$ such that\n\n$$\n\\bigl(H_\\alpha(p_X^\\rho), H_\\beta(p_Y^\\rho)\\bigr)\n=\n\\bigl(H_\\alpha(p_X^{\\sigma_1\\otimes\\sigma_2}), H_\\beta(p_Y^{\\sigma_1\\otimes\\sigma_2})\\bigr).\n$$",
+          "title": "Abdelkhalek et al.’s Conjecture V.6 on Rényi entropy pairs of product states",
+          "value": "The equality asks whether local density states suffice to recover every attainable entropy pair of a product-basis measurement."
+        },
+        "zh": {
+          "statement": "设有限维二分量子系统的两组正交归一基测量的重叠矩阵为 $U=U_1\\otimes U_2$。对每一组固定的 Rényi 阶数 $\\alpha,\\beta\\in[1/2,\\infty]$ 和每个联合密度态 $\\rho$，是否都存在由局部密度态组成的乘积态 $\\sigma_1\\otimes\\sigma_2$，使得\n\n$$\n\\bigl(H_\\alpha(p_X^\\rho), H_\\beta(p_Y^\\rho)\\bigr)\n=\n\\bigl(H_\\alpha(p_X^{\\sigma_1\\otimes\\sigma_2}), H_\\beta(p_Y^{\\sigma_1\\otimes\\sigma_2})\\bigr).\n$$",
+          "title": "Abdelkhalek 等人的猜想 V.6：乘积态的 Rényi 熵对",
+          "value": "该等式询问局部密度态能否复现乘积基测量的每一个可达熵对。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kais Abdelkhalek",
+          "René Schwonnek",
+          "Hans Maassen",
+          "Fabian Furrer",
+          "Jörg Duhme",
+          "Philippe Raynal",
+          "Berthold-Georg Englert",
+          "Reinhard F. Werner"
+        ],
+        "locator": "arXiv:1509.00398v1, §V.E, Conjecture V.6, p. 20; §II, eqs. (6)–(7), p. 4",
+        "path": "README.md",
+        "prior_credit": "Abdelkhalek et al. state the all-states conjecture. Their Corollary IV.3 constructs a Maassen–Uffink equality state from equality states of both factors. Their Figures 3 and 8 give numerical illustrations, with the Fourier examples also using Conjecture V.7.",
+        "revision": "602f4554f97d4b8821f134526eef8dd1790d4ec6",
+        "sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413"
+      },
+      "state": "preparing",
+      "target_digest": "fa35e2cc396956fd9dbc2b09655f607803053f68593d6ad975877f4296e3d303"
+    }
+  }
 }

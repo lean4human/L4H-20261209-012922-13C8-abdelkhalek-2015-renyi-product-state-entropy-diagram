@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "overlap matrix $U=U_1\\otimes U_2$",
+      "id": "tensor-overlap",
+      "lean_fragment": "∀ (n₁ n₂ : ℕ) (U₁ : Matrix.unitaryGroup (Fin (n₁ + 1)) ℂ)\n    (U₂ : Matrix.unitaryGroup (Fin (n₂ + 1)) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every joint density state $\\rho$, does there exist a product of local density states $\\sigma_1\\otimes\\sigma_2$",
+      "id": "density-laws",
+      "lean_fragment": "∃ (σ₁ : RenyiProductDiagram.Density (Fin (n₁ + 1)))\n      (σ₂ : RenyiProductDiagram.Density (Fin (n₂ + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed pair of Rényi orders $\\alpha,\\beta\\in[1/2,\\infty]$",
+      "id": "renyi-orders",
+      "lean_fragment": "inductive RenyiProductDiagram.Order where\n  | finite (order : ℝ) (lower : 1 / 2 ≤ order)\n  | infinity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(H_\\alpha(p_X^\\rho), H_\\beta(p_Y^\\rho)\\bigr)\n=\n\\bigl(H_\\alpha(p_X^{\\sigma_1\\otimes\\sigma_2}), H_\\beta(p_Y^{\\sigma_1\\otimes\\sigma_2})\\bigr).",
+      "id": "exact-entropy-pair",
+      "lean_fragment": "RenyiProductDiagram.entropy α (RenyiProductDiagram.firstLaw ρ) =\n        RenyiProductDiagram.entropy α",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-602f4554f97d4b8821f134526eef8dd1790d4ec6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states exact coordinate equality at each fixed pair of Rényi orders for arbitrary joint density states and arbitrary finite product-form unitaries. Positive factor dimensions, zero masses and infinity order are included.",
+      "credit": "Kais Abdelkhalek, René Schwonnek, Hans Maassen, Fabian Furrer, Jörg Duhme, Philippe Raynal, Berthold-Georg Englert and Reinhard F. Werner, Optimality of entropic uncertainty relations, arXiv:1509.00398v1 (1 September 2015), Conjecture V.6, §V.E p. 20. Equations (6)–(7), p. 4, give the entropy conventions. Corollary IV.3 gives a tensor-product construction for equality states. The source is accessible by its fixed PDF locator https://arxiv.org/pdf/1509.00398v1#page=20.",
+      "motivation": "The authors study the optimal entropic uncertainty tradeoff between orthonormal-basis measurements. V.6 asks whether every attainable entropy pair for a product-form overlap matrix can be reproduced by a product density state.",
+      "statement": "Suppose two orthonormal-basis measurements on a finite bipartite quantum system have overlap matrix $U=U_1\\otimes U_2$. For each fixed pair of Rényi orders $\\alpha,\\beta\\in[1/2,\\infty]$ and every joint density state $\\rho$, does there exist a product of local density states $\\sigma_1\\otimes\\sigma_2$ such that\n\n$$\n\\bigl(H_\\alpha(p_X^\\rho), H_\\beta(p_Y^\\rho)\\bigr)\n=\n\\bigl(H_\\alpha(p_X^{\\sigma_1\\otimes\\sigma_2}), H_\\beta(p_Y^{\\sigma_1\\otimes\\sigma_2})\\bigr).\n$$",
+      "title": "Abdelkhalek et al.’s Conjecture V.6 on Rényi entropy pairs of product states"
+    },
+    "zh": {
+      "contribution": "冻结命题量化任意正维数的两个因子、任意酉矩阵因子、固定的 Rényi 阶数对及联合密度态，要求乘积态同时给出两个相等的熵坐标。包括零概率、纯态与混态及无穷阶。",
+      "credit": "Kais Abdelkhalek、René Schwonnek、Hans Maassen、Fabian Furrer、Jörg Duhme、Philippe Raynal、Berthold-Georg Englert 与 Reinhard F. Werner 于 arXiv:1509.00398v1（2015 年 9 月 1 日）第 V.E 节第 20 页提出猜想 V.6。第 II 节第 4 页式（6）–（7）给出熵和熵对定义。推论 IV.3 给出等号态的张量积构造。固定 PDF 原题 https://arxiv.org/pdf/1509.00398v1#page=20。",
+      "motivation": "作者研究两组正交归一基测量的最优熵不确定性权衡。猜想 V.6 询问对乘积形式重叠矩阵的每个可达熵对，是否存在复现它的乘积密度态。",
+      "statement": "设有限维二分量子系统的两组正交归一基测量的重叠矩阵为 $U=U_1\\otimes U_2$。对每一组固定的 Rényi 阶数 $\\alpha,\\beta\\in[1/2,\\infty]$ 和每个联合密度态 $\\rho$，是否都存在由局部密度态组成的乘积态 $\\sigma_1\\otimes\\sigma_2$，使得\n\n$$\n\\bigl(H_\\alpha(p_X^\\rho), H_\\beta(p_Y^\\rho)\\bigr)\n=\n\\bigl(H_\\alpha(p_X^{\\sigma_1\\otimes\\sigma_2}), H_\\beta(p_Y^{\\sigma_1\\otimes\\sigma_2})\\bigr).\n$$",
+      "title": "Abdelkhalek 等人的猜想 V.6：乘积态的 Rényi 熵对"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012922-13C8-abdelkhalek-2015-renyi-product-state-entropy-diagram",
+  "review_scope": {
+    "boundary_cases": "Dimension one and identity unitaries are allowed. Finite orders include 1/2 and one; infinity has a separate constructor. The counterexample uses the dual pair (1/2,∞) allowed by V.6.",
+    "correspondence": {
+      "conclusion": "There exist two positive-semidefinite trace-one factor states whose product has the same two entropy coordinates.",
+      "correspondence": "The formal first and second laws use diagonal and conjugated diagonal entries. The diagonal of a tensor product is the product of diagonal entries. Conjugating a product matrix by a product unitary preserves its factorization. The common choice of natural logarithm preserves entropy equality.",
+      "definitions": "Sections I–II, especially Eqs. (6)–(7), give measurement overlap, Rényi entropy and pair map. The frozen target defines density matrices, the two measurement laws, the min-entropy maximum and local product probabilities.",
+      "hypotheses": "Two positive finite factor dimensions, complex unitary factors, each fixed pair of orders in [1/2,∞], arbitrary positive-semidefinite trace-one joint state.",
+      "reviewer": "site-review-b8mpPuuzO3Qne1H-u3g6GElJM1zZdKyL3L0P1v_-4pA",
+      "scope": "The explicit all-states V.6 claim, with the fixed arXiv v1 conventions. The subsequent consequence concerning the minimal-entropy boundary has narrower scope. V.7 concerns comparing Fourier overlaps; V.8 concerns independence of optimal states from the orders; V.9 concerns real-real symmetric states.",
+      "source_statement": "arXiv:1509.00398v1, §V.E, p. 20, Conjecture V.6: Let the unitary operator U linking the two observables be a matrix of the form U = U1 ⊗ U2. Then for any state ρ there exists a product state ρ1 ⊗ ρ2 with the same pair of entropies."
+    },
+    "dependencies": "arXiv:1509.00398v1 pp. 2–4, 20. Frozen Target.lean uses Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The topic-local proof uses Mathlib only.",
+    "domains": "Finite-dimensional complex Hilbert spaces represented in X coordinates, with probability laws on finite nonempty index types.",
+    "nonvacuity": "The independent Lean check builds a diagonal 4-dimensional density state with entries (121,25,25,25)/196 and proves that no binary product law can reproduce its two entropies.",
+    "preparer": "site-publication-602f4554f97d4b8821f134526eef8dd1790d4ec6",
+    "reviewer": "site-review-b8mpPuuzO3Qne1H-u3g6GElJM1zZdKyL3L0P1v_-4pA",
+    "source_sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413",
+    "target_digest": "fa35e2cc396956fd9dbc2b09655f607803053f68593d6ad975877f4296e3d303"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kais Abdelkhalek",
+      "René Schwonnek",
+      "Hans Maassen",
+      "Fabian Furrer",
+      "Jörg Duhme",
+      "Philippe Raynal",
+      "Berthold-Georg Englert",
+      "Reinhard F. Werner"
+    ],
+    "locator": "arXiv:1509.00398v1, §V.E, Conjecture V.6, p. 20; §II, eqs. (6)–(7), p. 4",
+    "path": "README.md",
+    "prior_credit": "Abdelkhalek et al. state the all-states conjecture. Their Corollary IV.3 constructs a Maassen–Uffink equality state from equality states of both factors. Their Figures 3 and 8 give numerical illustrations, with the Fourier examples also using Conjecture V.7.",
+    "revision": "602f4554f97d4b8821f134526eef8dd1790d4ec6",
+    "sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413"
+  },
+  "source_digest": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413",
+  "sources": {
+    "README.md": {
+      "sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.UnitaryGroup\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.Complex.Order\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators ComplexOrder Kronecker\nopen Matrix\n\n/-- The Rényi orders in equation (6), with a separate value for infinity. -/\ninductive RenyiProductDiagram.Order where\n  | finite (order : ℝ) (lower : 1 / 2 ≤ order)\n  | infinity\n\n/-- A density state in the coordinates of the first orthonormal basis. -/\ndef RenyiProductDiagram.Density (ι : Type) [Fintype ι] :=\n  { ρ : Matrix ι ι ℂ // ρ.PosSemidef ∧ Matrix.trace ρ = 1 }\n\n/-- The outcome law of the coordinate basis. -/\nnoncomputable def RenyiProductDiagram.firstLaw {ι : Type} [Fintype ι]\n    (ρ : RenyiProductDiagram.Density ι) (i : ι) : ℝ :=\n  (ρ.val i i).re\n\n/-- The outcome law in the basis with coordinate columns given by the overlap matrix. -/\nnoncomputable def RenyiProductDiagram.secondLaw {ι : Type} [Fintype ι]\n    (U : Matrix ι ι ℂ) (ρ : RenyiProductDiagram.Density ι) (j : ι) : ℝ :=\n  ((Uᴴ * ρ.val * U) j j).re\n\nnoncomputable def RenyiProductDiagram.maxProbability {ι : Type} [Fintype ι] [Nonempty ι]\n    (p : ι → ℝ) : ℝ :=\n  Finset.univ.sup' Finset.univ_nonempty p\n\n/-- Rényi entropy, using natural logarithms and the continuous values at zero probability. -/\nnoncomputable def RenyiProductDiagram.entropy {ι : Type} [Fintype ι] [Nonempty ι]\n    (order : RenyiProductDiagram.Order) (p : ι → ℝ) : ℝ :=\n  match order with\n  | .finite α _ =>\n    if α = 1 then -(∑ i, p i * Real.log (p i))\n    else Real.log (∑ i, (p i) ^ α) / (1 - α)\n  | .infinity => -Real.log (RenyiProductDiagram.maxProbability p)\n\n/-- Joint outcome law of a product density state in a product basis. -/\ndef RenyiProductDiagram.productLaw {ι κ : Type}\n    (p : ι → ℝ) (q : κ → ℝ) (ij : ι × κ) : ℝ :=\n  p ij.1 * q ij.2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n₁ n₂ : ℕ) (U₁ : Matrix.unitaryGroup (Fin (n₁ + 1)) ℂ)\n    (U₂ : Matrix.unitaryGroup (Fin (n₂ + 1)) ℂ) (α β : RenyiProductDiagram.Order)\n    (ρ : RenyiProductDiagram.Density (Fin (n₁ + 1) × Fin (n₂ + 1))),\n    ∃ (σ₁ : RenyiProductDiagram.Density (Fin (n₁ + 1)))\n      (σ₂ : RenyiProductDiagram.Density (Fin (n₂ + 1))),\n      RenyiProductDiagram.entropy α (RenyiProductDiagram.firstLaw ρ) =\n        RenyiProductDiagram.entropy α\n          (RenyiProductDiagram.productLaw (RenyiProductDiagram.firstLaw σ₁)\n            (RenyiProductDiagram.firstLaw σ₂)) ∧\n      RenyiProductDiagram.entropy β (RenyiProductDiagram.secondLaw\n          ((U₁ : Matrix (Fin (n₁ + 1)) (Fin (n₁ + 1)) ℂ) ⊗ₖ\n           (U₂ : Matrix (Fin (n₂ + 1)) (Fin (n₂ + 1)) ℂ)) ρ) =\n        RenyiProductDiagram.entropy β\n          (RenyiProductDiagram.productLaw (RenyiProductDiagram.secondLaw U₁ σ₁)\n            (RenyiProductDiagram.secondLaw U₂ σ₂))\n",
+    "state": "preparing",
+    "target_digest": "fa35e2cc396956fd9dbc2b09655f607803053f68593d6ad975877f4296e3d303"
+  },
+  "target_id": "proposition"
+}

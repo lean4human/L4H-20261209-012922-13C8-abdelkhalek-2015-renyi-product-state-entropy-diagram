@@ -24,6 +24,30 @@
           "value": "该等式询问局部密度态能否复现乘积基测量的每一个可达熵对。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and identity unitaries are allowed. Finite orders include 1/2 and one; infinity has a separate constructor. The counterexample uses the dual pair (1/2,∞) allowed by V.6.",
+        "correspondence": {
+          "conclusion": "There exist two positive-semidefinite trace-one factor states whose product has the same two entropy coordinates.",
+          "correspondence": "The formal first and second laws use diagonal and conjugated diagonal entries. The diagonal of a tensor product is the product of diagonal entries. Conjugating a product matrix by a product unitary preserves its factorization. The common choice of natural logarithm preserves entropy equality.",
+          "definitions": "Sections I–II, especially Eqs. (6)–(7), give measurement overlap, Rényi entropy and pair map. The frozen target defines density matrices, the two measurement laws, the min-entropy maximum and local product probabilities.",
+          "hypotheses": "Two positive finite factor dimensions, complex unitary factors, each fixed pair of orders in [1/2,∞], arbitrary positive-semidefinite trace-one joint state.",
+          "reviewer": "site-review-b8mpPuuzO3Qne1H-u3g6GElJM1zZdKyL3L0P1v_-4pA",
+          "scope": "The explicit all-states V.6 claim, with the fixed arXiv v1 conventions. The subsequent consequence concerning the minimal-entropy boundary has narrower scope. V.7 concerns comparing Fourier overlaps; V.8 concerns independence of optimal states from the orders; V.9 concerns real-real symmetric states.",
+          "source_statement": "arXiv:1509.00398v1, §V.E, p. 20, Conjecture V.6: Let the unitary operator U linking the two observables be a matrix of the form U = U1 ⊗ U2. Then for any state ρ there exists a product state ρ1 ⊗ ρ2 with the same pair of entropies."
+        },
+        "dependencies": "arXiv:1509.00398v1 pp. 2–4, 20. Frozen Target.lean uses Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The topic-local proof uses Mathlib only.",
+        "domains": "Finite-dimensional complex Hilbert spaces represented in X coordinates, with probability laws on finite nonempty index types.",
+        "evidence": {
+          "audit_sha256": "e0b64f8f9154c436ab1737341ef263c727cd2560339d42e5021fa2386bc23d24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a5f85177aefe197bca19ceb6b778a535dc0b45a390d5dec5c4b211d936f6214"
+        },
+        "nonvacuity": "The independent Lean check builds a diagonal 4-dimensional density state with entries (121,25,25,25)/196 and proves that no binary product law can reproduce its two entropies.",
+        "preparer": "site-publication-602f4554f97d4b8821f134526eef8dd1790d4ec6",
+        "reviewer": "site-review-b8mpPuuzO3Qne1H-u3g6GElJM1zZdKyL3L0P1v_-4pA",
+        "source_sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413",
+        "target_digest": "fa35e2cc396956fd9dbc2b09655f607803053f68593d6ad975877f4296e3d303"
+      },
       "source": {
         "authors": [
           "Kais Abdelkhalek",
@@ -41,7 +65,7 @@
         "revision": "602f4554f97d4b8821f134526eef8dd1790d4ec6",
         "sha256": "8ac6cbfc1b0a7228a25aa3c745e711fadcba83961fc7d7d3bbe5079e10b05413"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa35e2cc396956fd9dbc2b09655f607803053f68593d6ad975877f4296e3d303"
     }
   }
